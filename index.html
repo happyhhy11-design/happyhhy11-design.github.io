@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181614" media="(prefers-color-scheme: dark)">
+<title>내 일간 알기</title>
+<meta name="description" content="생년월일만 넣으면 내 사주 일간·일지·득지(得地)를 3초 만에 확인할 수 있어요. 입력한 생년월일시는 어디에도 저장·전송되지 않고 기기 안에서만 계산됩니다.">
+<link rel="canonical" href="https://happyhhy11-design.github.io/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="행복 찾는 사주">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 일간 알기">
+<meta property="og:description" content="생년월일만 넣고 내 일간·일지·득지(得地)를 3초 만에 확인하세요. 앱 설치 없이 바로 열리는 사주 계산기.">
+<meta property="og:url" content="https://happyhhy11-design.github.io/">
+<meta property="og:image" content="https://happyhhy11-design.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="내 일간 알기 — 생년월일만 넣고 3초 만에 확인">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 일간 알기">
+<meta name="twitter:description" content="생년월일만 넣고 내 일간·일지·득지(得地)를 3초 만에 확인하세요.">
+<meta name="twitter:image" content="https://happyhhy11-design.github.io/og-image.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="내 일간 알기">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/*
+  Design exploration (three distinct concepts):
+  1. Antique bronze astrolabe disc on dark indigo silk
+  2. Crisp wooden movable-type letterpress blocks on warm hanji paper
+  3. Glass botanical greenhouse specimen cards on pale celadon
+
+  Chosen concept:
+  Warm hanji letterpress manuscript — a Korean teacher's clean, intuitive reading sheet.
+  Ground: #F6F1E7 (warm unbleached hanji) in light mode, #1A1815 (inkstone charcoal) in dark mode.
+  Five-element letterpress tiles use authentic restrained pigments with >=4.5:1 contrast for white text.
+  The 일간·일지 column carries an unmistakable bold vermilion/ink double frame and 득지 seal badge.
+*/
+
+:root {
+  --bg: #F6F1E7;
+  --surface: #FFFDF8;
+  --surface-muted: #EFE8D9;
+  --ink: #1F1C18;
+  --ink-soft: #575046;
+  --line: #DDD3C0;
+  --accent: #B63D2E;       /* 인주(朱) vermilion seal */
+  --accent-bg: #FBECE9;
+  --accent-ink: #8E2B1E;
+  --good-bg: #E5F1EA;
+  --good-ink: #1E563B;
+  --good-line: #3C805E;
+  --neutral-bg: #EFEBE2;
+  --neutral-ink: #4A443C;
+  --neutral-line: #A89F90;
+  --warn-bg: #FDF4E2;
+  --warn-ink: #7A5212;
+
+  /* 오행 tile colors — 천을귀인 style (crisp, unmistakable) */
+  --wood: #0B9B42;
+  --fire: #E53935;
+  --earth: #FFC400;
+  --metal: #FFFFFF;
+  --water: #2E2E2E;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181614;
+    --surface: #23201C;
+    --surface-muted: #2D2923;
+    --ink: #F2ECE0;
+    --ink-soft: #BEB5A5;
+    --line: #3D362E;
+    --accent: #E06A59;
+    --accent-bg: #3B2320;
+    --accent-ink: #F5AFA4;
+    --good-bg: #1C3126;
+    --good-ink: #9AD7B7;
+    --good-line: #4C946E;
+    --neutral-bg: #2E2A24;
+    --neutral-ink: #D2C9BA;
+    --neutral-line: #766D60;
+    --warn-bg: #362B19;
+    --warn-ink: #F2C97D;
+
+    --wood: #0EA849;
+    --fire: #E8433E;
+    --earth: #FFC400;
+    --metal: #FFFFFF;
+    --water: #262626;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+}
+
+.hero {
+  text-align: center;
+  padding: 8px 4px 18px;
+}
+
+.brand-mark {
+  display: inline-block;
+  font-family: Hahmlet, "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-family: Hahmlet, "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  font-size: clamp(25px, 6vw, 32px);
+  font-weight: 800;
+  margin: 0 0 6px;
+  letter-spacing: -0.02em;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 15px;
+  word-break: keep-all;
+}
+
+.card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.privacy-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--good-bg);
+  color: var(--good-ink);
+  border: 1px solid var(--good-line);
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.privacy-banner svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.cal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cal-tab {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cal-tab[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.lunar-box {
+  display: none;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.lunar-box.show {
+  display: block;
+}
+
+.lunar-leap-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  min-height: 36px;
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.lunar-leap-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.converted-note {
+  display: none;
+  margin: 10px 0 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.converted-note.show {
+  display: block;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.section-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.toggle-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.time-row.is-disabled {
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.opt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 16px;
+  padding: 8px 10px;
+  background: var(--surface-muted);
+  border-radius: 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.opt-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.opt-row span {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.opt-row strong {
+  color: var(--ink);
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+}
+
+.error-msg {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.error-msg.show {
+  display: block;
+}
+
+/* Result area */
+.result {
+  display: none;
+}
+
+.result.show {
+  display: block;
+  animation: fadeUp 0.25s ease-out;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.summary-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 20px 18px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.summary-kicker {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+.summary-ilgan {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.summary-hanja {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  border: 2.5px solid #151515;
+  font-family: Hahmlet, "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  font-size: 34px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.summary-hanja.el-metal {
+  color: #151515;
+}
+
+.summary-hanja.el-earth {
+  color: #FFFFFF;
+  -webkit-text-stroke: 2px #151515;
+  paint-order: stroke fill;
+}
+
+.summary-hanja.el-wood,
+.summary-hanja.el-fire,
+.summary-hanja.el-water {
+  color: #FFFFFF;
+  -webkit-text-stroke: 1.5px #151515;
+  paint-order: stroke fill;
+}
+
+.summary-title {
+  text-align: left;
+}
+
+.summary-title strong {
+  display: block;
+  font-family: Hahmlet, "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  font-size: clamp(19px, 5vw, 23px);
+  font-weight: 800;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.summary-title span {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.summary-desc {
+  margin: 4px 0 14px;
+  font-size: 15px;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.remember-tip {
+  margin: 8px 0 0;
+  padding: 0;
+  background: transparent;
+  color: var(--accent-ink);
+  font-size: 14px;
+  font-weight: 800;
+  word-break: keep-all;
+}
+
+.deukji-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1.5px solid transparent;
+}
+
+.deukji-pill.good {
+  background: var(--good-bg);
+  color: var(--good-ink);
+  border-color: var(--good-line);
+}
+
+.deukji-pill.root {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-color: #C49338;
+}
+
+.deukji-pill.none {
+  background: var(--neutral-bg);
+  color: var(--neutral-ink);
+  border-color: var(--neutral-line);
+}
+
+/* Pillars grid (traditional 시·일·월·년) */
+.pillars-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pillars-head h2 {
+  font-family: Hahmlet, "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.pillars-head span {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pillar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 6px;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  background: transparent;
+}
+
+.pillar-col.is-day {
+  border: 3px solid var(--accent);
+  background: var(--accent-bg);
+  box-shadow: 0 2px 0 rgba(182, 61, 46, 0.16);
+}
+
+.pillar-name {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  padding: 2px 0;
+  white-space: nowrap;
+}
+
+.pillar-col.is-day .pillar-name {
+  color: var(--accent-ink);
+}
+
+.cell {
+  border-radius: 10px;
+  border: 2.5px solid #151515;
+  padding: 10px 4px;
+  text-align: center;
+  color: #FFFFFF;
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.cell.is-unknown {
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  border: 2px dashed var(--line);
+}
+
+.cell.el-wood  { background: var(--wood);  color: #FFFFFF; }
+.cell.el-fire  { background: var(--fire);  color: #FFFFFF; }
+.cell.el-earth { background: var(--earth); color: #151515; }
+.cell.el-metal { background: var(--metal); color: #151515; }
+.cell.el-water { background: var(--water); color: #FFFFFF; }
+
+.cell.el-wood .hj,
+.cell.el-fire .hj,
+.cell.el-earth .hj,
+.cell.el-water .hj {
+  color: #FFFFFF;
+  -webkit-text-stroke: 2px #151515;
+  paint-order: stroke fill;
+}
+
+.cell.el-metal .hj {
+  color: #151515;
+  -webkit-text-stroke: 0;
+}
+
+/* Extra unmistakable thick outline for 일간 & 일지 */
+.cell.mark-ilgan,
+.cell.mark-ilji {
+  border: 3.5px solid #151515;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.cell-badge {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  letter-spacing: -0.02em;
+}
+
+.cell-badge.day-badge {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.cell .hj {
+  font-family: Hahmlet, "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.cell .kr {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+
+.cell .sub {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.deukji-note {
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.deukji-note.good {
+  background: var(--good-bg);
+  color: var(--good-ink);
+  border: 1px solid var(--good-line);
+}
+
+.deukji-note.root {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1px solid #C49338;
+}
+
+.deukji-note.none {
+  background: var(--neutral-bg);
+  color: var(--neutral-ink);
+  border: 1px solid var(--neutral-line);
+}
+
+.deukji-note strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 15px;
+}
+
+.yajasi-note {
+  display: none;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: 13px;
+  word-break: keep-all;
+}
+
+.yajasi-note.show {
+  display: block;
+}
+
+/* 오행 count bar */
+.oheng-bars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.oh-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.oh-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.oh-item .oh-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.oh-item .oh-cnt {
+  display: block;
+  font-family: Hahmlet, "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* Glossary for absolute beginners */
+.glossary h2 {
+  font-family: Hahmlet, "Noto Serif KR", "AppleMyungjo", "Batang", serif;
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.g-item {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.g-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.g-tag {
+  display: inline-block;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+}
+
+.g-tag.ink {
+  background: var(--surface-muted);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.g-body {
+  font-size: 14px;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.g-body span {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.blog-footer {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.blog-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--surface);
+}
+
+.btn-reset {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .form-grid { grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; }
+  .cell .hj { font-size: 26px; }
+  .pillars-grid { gap: 6px; }
+  .pillar-col { padding: 7px 4px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand-mark">행복 찾는 사주</div>
+    <h1>내 일간 알기</h1>
+    <p>앱 깔지 말고, 생년월일만 넣어 <strong>일간·일지·득지</strong>를 바로 확인하세요.</p>
+  </header>
+
+  <section class="card" aria-label="생년월일 입력">
+    <div class="privacy-banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+      </svg>
+      <span>입력하신 생년월일시는 어디에도 저장·전송되지 않아요. 화면 안에서만 계산됩니다.</span>
+    </div>
+
+    <div class="section-label" style="margin-bottom:8px;">달력 기준 (양력 · 음력)</div>
+    <div class="cal-tabs" role="group" aria-label="양력 음력 선택">
+      <button type="button" id="btnSolar" class="cal-tab" aria-pressed="true">양력</button>
+      <button type="button" id="btnLunar" class="cal-tab" aria-pressed="false">음력</button>
+    </div>
+
+    <div id="lunarBox" class="lunar-box">
+      민증·가족 생일이 음력이시면 <strong>음력</strong> 그대로 넣으세요. 자동으로 양력으로 바꿔 절기까지 정확하게 계산해 드려요!
+      <label class="lunar-leap-row" for="chkLeap">
+        <input id="chkLeap" type="checkbox">
+        <span>윤달이에요 (같은 달이 두 번 있던 해의 두 번째 달)</span>
+      </label>
+    </div>
+
+    <div class="section-label" style="margin-bottom:8px;"><span id="dateLabelText">양력</span> 생년월일</div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="inYear">연도</label>
+        <input id="inYear" type="number" inputmode="numeric" placeholder="1985" min="1900" max="2099">
+      </div>
+      <div class="field">
+        <label for="inMonth">월</label>
+        <input id="inMonth" type="number" inputmode="numeric" placeholder="5" min="1" max="12">
+      </div>
+      <div class="field">
+        <label for="inDay">일</label>
+        <input id="inDay" type="number" inputmode="numeric" placeholder="12" min="1" max="31">
+      </div>
+    </div>
+
+    <div class="row-between">
+      <span class="section-label">태어난 시간</span>
+      <button type="button" id="btnUnknown" class="toggle-btn" aria-pressed="false">시간 모름</button>
+    </div>
+
+    <div id="timeRow" class="time-row">
+      <div class="field">
+        <label for="inHour">시 (0~23)</label>
+        <input id="inHour" type="number" inputmode="numeric" placeholder="14" min="0" max="23">
+      </div>
+      <div class="field">
+        <label for="inMin">분 (0~59)</label>
+        <input id="inMin" type="number" inputmode="numeric" placeholder="30" min="0" max="59">
+      </div>
+    </div>
+
+    <label class="opt-row" for="chkKoreaTime">
+      <input id="chkKoreaTime" type="checkbox" checked>
+      <span><strong>한국 시간 보정(-30분)</strong> · 일반 만세력 앱과 같은 기준이에요</span>
+    </label>
+
+    <button type="button" id="btnCalc" class="btn-primary">내 사주 확인하기</button>
+    <div id="errBox" class="error-msg" role="alert"></div>
+  </section>
+
+  <section id="resultArea" class="result" aria-live="polite">
+    <div class="summary-card">
+      <div id="sumKicker" class="summary-kicker"></div>
+      <div class="summary-ilgan">
+        <div id="sumHanja" class="summary-hanja"></div>
+        <div class="summary-title">
+          <strong id="sumName"></strong>
+        </div>
+      </div>
+      <p id="sumDesc" class="summary-desc" style="margin:6px 0 0;"></p>
+    </div>
+
+    <div class="card">
+      <div class="pillars-head">
+        <h2>내 사주 8글자</h2>
+        <span>진한 테두리가 <strong>나(일간)</strong>와 <strong>내 자리(일지)</strong>예요</span>
+      </div>
+
+      <div id="pillarsGrid" class="pillars-grid"></div>
+
+      <div id="deukjiDetail" class="deukji-note"></div>
+      <div id="yajasiNote" class="yajasi-note"></div>
+      <div id="convertedNote" class="converted-note"></div>
+
+      <button type="button" id="btnReset" class="btn-reset" style="margin-top:14px;">다른 날짜 다시 보기</button>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  var STEMS_HJ = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+  var STEMS_KR = ["갑","을","병","정","무","기","경","신","임","계"];
+  var STEMS_EL = ["wood","wood","fire","fire","earth","earth","metal","metal","water","water"];
+  var STEMS_EL_KR = ["목(木)","목(木)","화(火)","화(火)","토(土)","토(土)","금(金)","금(金)","수(水)","수(水)"];
+
+  var BRANCH_HJ = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+  var BRANCH_KR = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+  var BRANCH_EL = ["water","earth","wood","wood","earth","fire","fire","earth","metal","metal","earth","water"];
+  var BRANCH_EL_KR = ["수(水)","토(土)","목(木)","목(木)","토(土)","화(火)","화(火)","토(土)","금(金)","금(金)","토(土)","수(水)"];
+
+  // 지장간 (여기·중기·본기 → 오행 인덱스 배열)
+  var HIDDEN_STEMS = {
+    0: ["壬","癸"],          // 子
+    1: ["癸","辛","己"],     // 丑
+    2: ["戊","丙","甲"],     // 寅
+    3: ["甲","乙"],          // 卯
+    4: ["乙","癸","戊"],     // 辰
+    5: ["戊","庚","丙"],     // 巳
+    6: ["丙","己","丁"],     // 午
+    7: ["丁","乙","己"],     // 未
+    8: ["戊","壬","庚"],     // 申
+    9: ["庚","辛"],          // 酉
+    10: ["辛","丁","戊"],    // 戌
+    11: ["戊","甲","壬"]     // 亥
+  };
+
+  var STEM_TO_EL = {
+    "甲":"wood","乙":"wood","丙":"fire","丁":"fire","戊":"earth",
+    "己":"earth","庚":"metal","辛":"metal","壬":"water","癸":"water"
+  };
+
+  // 상생: me를 낳아주는 오행 (인성)
+  var MOTHER_OF = {
+    wood: "water",
+    fire: "wood",
+    earth: "fire",
+    metal: "earth",
+    water: "metal"
+  };
+
+  var EL_META = {
+    wood:  { name: "목", hj: "木", color: "#0B9B42" },
+    fire:  { name: "화", hj: "火", color: "#E53935" },
+    earth: { name: "토", hj: "土", color: "#FFC400" },
+    metal: { name: "금", hj: "金", color: "#FFFFFF" },
+    water: { name: "수", hj: "水", color: "#2E2E2E" }
+  };
+
+  var ILGAN_COPY = [
+    { label: "갑목(甲木) · 큰 나무", desc: "꺾이지 않는 직진 본능! 시작할 땐 누구보다 시원하지만, 한 번 고집 부리면 옆도 뒤도 안 봐요." },
+    { label: "을목(乙木) · 유연한 덩굴", desc: "바람에 휘어져도 끝내 살아남는 끈기! 부드러운 얼굴 뒤로 계산과 생존력이 단단해요." },
+    { label: "병화(丙火) · 환한 태양", desc: "존재감 확실한 태양! 숨기는 게 없어 시원하지만, 뜨거움이 식으면 뒤도 안 돌아봐요." },
+    { label: "정화(丁火) · 따뜻한 촛불", desc: "조용히 어둠을 밝히는 집중력! 다정하고 섬세한데, 속엔 쉽게 안 꺼지는 심지가 있어요." },
+    { label: "무토(戊土) · 듬직한 큰 산", desc: "평소엔 느긋하고 대범한 큰 산! 쉽게 안 흔들리지만 선을 넘으면 말없이 문을 닫아요." },
+    { label: "기토(己土) · 내 정원의 흙", desc: "내 사람과 내 공간은 알뜰히 챙기는 현실파! 착해 보여도 울타리 밖엔 선이 분명해요." },
+    { label: "경금(庚金) · 단단한 원석", desc: "아닌 건 단칼에 자르는 시원한 의리파! 결단력은 최고지만, 말과 태도가 날카롭게 들릴 때가 있어요." },
+    { label: "신금(辛金) · 반짝이는 보석", desc: "완벽을 원하는 예리한 감각파! 자존심과 취향이 또렷해서 마음에 안 들면 타협하지 않아요." },
+    { label: "임수(壬水) · 깊은 바다", desc: "생각이 깊고 스케일이 큰 바다! 유연하게 다 받아 주는 듯해도 속마음은 쉽게 다 안 보여 줘요." },
+    { label: "계수(癸水) · 맑은 샘물", desc: "말 안 해도 눈치채는 똑똑한 직관파! 조용히 스며들지만, 마음이 식으면 흔적도 없이 빠져나가요." }
+  ];
+
+  // Meeus solar apparent ecliptic longitude (degrees)
+  function jdFromUtc(y, m, d, hour, minute) {
+    if (m <= 2) { y -= 1; m += 12; }
+    var A = Math.floor(y / 100);
+    var B = 2 - A + Math.floor(A / 4);
+    var day = d + (hour + minute / 60) / 24;
+    return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + B - 1524.5;
+  }
+
+  function mod360(x) {
+    return ((x % 360) + 360) % 360;
+  }
+
+  function sunApparentLon(jd) {
+    var T = (jd - 2451545.0) / 36525.0;
+    var L0 = mod360(280.46646 + 36000.76983 * T + 0.0003032 * T * T);
+    var M = mod360(357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+          + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+          + 0.000289 * Math.sin(3 * M);
+    var omega = (125.04 - 1934.136 * T) * Math.PI / 180;
+    return mod360(L0 + C - 0.00569 - 0.00478 * Math.sin(omega));
+  }
+
+  // Verified 1900-2049 lunar bitmask table (Hong Kong Observatory / jjonline calendar.js)
+  var LUNAR_INFO = [
+    0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,
+    0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,
+    0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,
+    0x06566,0x0d4a0,0x0ea50,0x16a95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,
+    0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,
+    0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,
+    0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,
+    0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,
+    0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,
+    0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,
+    0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,
+    0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,
+    0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,
+    0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,
+    0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0
+  ];
+
+  function lunarLeapMonth(y) { return LUNAR_INFO[y - 1900] & 0xf; }
+  function lunarLeapDays(y) { return lunarLeapMonth(y) ? ((LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29) : 0; }
+  function lunarMonthDays(y, m) { return (LUNAR_INFO[y - 1900] & (0x10000 >> m)) ? 30 : 29; }
+  function lunarYearDays(y) {
+    var sum = 348;
+    for (var i = 0x8000; i > 0x8; i >>= 1) {
+      if (LUNAR_INFO[y - 1900] & i) sum += 1;
+    }
+    return sum + lunarLeapDays(y);
+  }
+
+  function lunarToSolar(y, m, d, isLeap) {
+    if (!Number.isInteger(y) || y < 1900 || y > 2049) {
+      return { error: "음력은 1900~2049년 사이로 입력해 주세요." };
+    }
+    if (!Number.isInteger(m) || m < 1 || m > 12) {
+      return { error: "월은 1~12 사이로 입력해 주세요." };
+    }
+    var lm = lunarLeapMonth(y);
+    if (isLeap && lm !== m) {
+      return { error: lm ? (y + "년 윤달은 " + lm + "월이에요. 윤달 체크를 확인해 주세요.") : (y + "년엔 윤달이 없어요. 윤달 체크를 해제해 주세요.") };
+    }
+    var maxD = isLeap ? lunarLeapDays(y) : lunarMonthDays(y, m);
+    if (!Number.isInteger(d) || d < 1 || d > maxD) {
+      return { error: y + "년 음력 " + (isLeap ? "윤" : "") + m + "월은 " + maxD + "일까지예요." };
+    }
+    var offset = 0;
+    for (var yy = 1900; yy < y; yy++) offset += lunarYearDays(yy);
+    for (var mm = 1; mm < m; mm++) {
+      offset += lunarMonthDays(y, mm);
+      if (lm === mm) offset += lunarLeapDays(y);
+    }
+    if (isLeap) offset += lunarMonthDays(y, m);
+    offset += (d - 1);
+    var ms = Date.UTC(1900, 0, 31) + offset * 86400000;
+    var dt = new Date(ms);
+    return { y: dt.getUTCFullYear(), m: dt.getUTCMonth() + 1, d: dt.getUTCDate() };
+  }
+
+  function isValidDate(y, m, d) {
+    if (!Number.isInteger(y) || y < 1900 || y > 2099) return false;
+    if (!Number.isInteger(m) || m < 1 || m > 12) return false;
+    if (!Number.isInteger(d) || d < 1 || d > 31) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
+  }
+
+  function calcSaju(y, m, d, hh, mm, hasTime, useKstCorr) {
+    var useH = hasTime ? hh : 12;
+    var useMin = hasTime ? mm : 0;
+
+    // KST -> UTC (-9 hours)
+    var utcMs = Date.UTC(y, m - 1, d, useH, useMin) - 9 * 3600 * 1000;
+    var udt = new Date(utcMs);
+    var jdUtc = jdFromUtc(udt.getUTCFullYear(), udt.getUTCMonth() + 1, udt.getUTCDate(), udt.getUTCHours(), udt.getUTCMinutes());
+    var lon = sunApparentLon(jdUtc);
+
+    // Month pillar index: 0=寅(315..345), 1=卯(345..15), ... 11=丑(285..315)
+    var monthIdx = Math.floor(mod360(lon - 315.0) / 30.0);
+
+    // Year pillar switches at 입춘 (lon = 315°)
+    var sajuYear = y;
+    if (m <= 2 && lon >= 270.0 && lon < 315.0) {
+      sajuYear = y - 1;
+    }
+    var yStem = ((sajuYear - 4) % 10 + 10) % 10;
+    var yBranch = ((sajuYear - 4) % 12 + 12) % 12;
+
+    // Month stem (오호둔월법)
+    var mStemStart = ((yStem % 5) * 2 + 2) % 10;
+    var mStem = (mStemStart + monthIdx) % 10;
+    var mBranch = (2 + monthIdx) % 12;
+
+    // Local solar time adjustment (-30 min for Seoul 127.5° vs 135°)
+    var solarMs = Date.UTC(y, m - 1, d, useH, useMin) - (hasTime && useKstCorr ? 30 * 60 * 1000 : 0);
+    var sdt = new Date(solarMs);
+    var sy = sdt.getUTCFullYear();
+    var sm = sdt.getUTCMonth() + 1;
+    var sd = sdt.getUTCDate();
+    var sh = sdt.getUTCHours();
+    var smin = sdt.getUTCMinutes();
+
+    // Standard day pillar by JDN of the solar calendar date
+    var jdn = Math.floor(jdFromUtc(sy, sm, sd, 12, 0));
+    var dIdx = ((jdn + 49) % 60 + 60) % 60;
+    var dStem = dIdx % 10;
+    var dBranch = dIdx % 12;
+
+    var hStem = null;
+    var hBranch = null;
+    var isYajasi = false;
+    if (hasTime) {
+      var totalMin = sh * 60 + smin;
+      hBranch = Math.floor((totalMin + 60) / 120) % 12;
+      var hStemStart = ((dStem % 5) * 2) % 10;
+      hStem = (hStemStart + hBranch) % 10;
+      if (sh === 23) isYajasi = true;
+    }
+
+    return {
+      year:  { stem: yStem, branch: yBranch },
+      month: { stem: mStem, branch: mBranch },
+      day:   { stem: dStem, branch: dBranch },
+      hour:  hasTime ? { stem: hStem, branch: hBranch } : null,
+      isYajasi: isYajasi,
+      usedCorr: hasTime && useKstCorr
+    };
+  }
+
+  function judgeDeukji(dStem, dBranch) {
+    var meEl = STEMS_EL[dStem];
+    var branchEl = BRANCH_EL[dBranch];
+    var motherEl = MOTHER_OF[meEl];
+
+    if (branchEl === meEl) {
+      return {
+        kind: "good",
+        badge: "득지(得地) · 내 편 같은 오행",
+        title: "득지예요! 내 자리가 든든한 ‘내 편’입니다.",
+        detail: "일간 " + STEMS_KR[dStem] + "(" + EL_META[meEl].name + ")와 일지 " + BRANCH_KR[dBranch] + "(" + EL_META[branchEl].name + ")가 같은 오행(비겁)이에요. 발 딛은 자리부터 힘이 탄탄해서 쉽게 흔들리지 않아요."
+      };
+    }
+    if (branchEl === motherEl) {
+      return {
+        kind: "good",
+        badge: "득지(得地) · 나를 살리는 인성",
+        title: "득지예요! 내 자리가 나를 키워 주는 힘입니다.",
+        detail: "일지 " + BRANCH_KR[dBranch] + "(" + EL_META[branchEl].name + ")가 일간 " + STEMS_KR[dStem] + "(" + EL_META[meEl].name + ")을 생해 주는 오행(인성)이에요. 앉은 자리에서 응원받는 구조라 안정감이 좋아요."
+      };
+    }
+    var hidden = HIDDEN_STEMS[dBranch];
+    var matchedSame = [];
+    for (var i = 0; i < hidden.length; i++) {
+      if (STEM_TO_EL[hidden[i]] === meEl) matchedSame.push(hidden[i]);
+    }
+    if (matchedSame.length > 0) {
+      return {
+        kind: "root",
+        badge: "통근으로 득지 · 숨은 뿌리",
+        title: "숨은 뿌리(통근)가 있어 약한 득지로 봐요!",
+        detail: "겉 오행은 다르지만, 일지 " + BRANCH_KR[dBranch] + "(" + BRANCH_HJ[dBranch] + ") 속 지장간에 같은 기운(" + matchedSame.join("·") + ")이 숨어 있어요. 학파에 따라 본기만 따지면 실지로 보기도 해요."
+      };
+    }
+    return {
+      kind: "none",
+      badge: "실지(失地) · 일지 도움 약함",
+      title: "일지에선 득지가 아니에요 (실지).",
+      detail: "일지 " + BRANCH_KR[dBranch] + "(" + EL_META[branchEl].name + ")가 일간 " + STEMS_KR[dStem] + "(" + EL_META[meEl].name + ")과 같은 오행도, 생해 주는 오행도 아니에요. 대신 월지(계절·득령)나 다른 글자에서 힘을 받으면 전혀 문제없어요!"
+    };
+  }
+
+  function makeCell(elClass, hj, kr, sub, extraClass, badgeText, badgeClass) {
+    var html = '<div class="cell ' + elClass + (extraClass ? ' ' + extraClass : '') + '">';
+    if (badgeText) {
+      html += '<span class="cell-badge ' + (badgeClass || '') + '">' + badgeText + '</span>';
+    }
+    html += '<div class="hj">' + hj + '</div>';
+    html += '<div class="kr">' + kr + '</div>';
+    if (sub) html += '<div class="sub">' + sub + '</div>';
+    html += '</div>';
+    return html;
+  }
+
+  function render(res) {
+    var dStem = res.day.stem;
+    var dBranch = res.day.branch;
+    var meEl = STEMS_EL[dStem];
+    var copy = ILGAN_COPY[dStem];
+    var dj = judgeDeukji(dStem, dBranch);
+
+    // Summary
+    var sumHanja = document.getElementById("sumHanja");
+    sumHanja.textContent = STEMS_HJ[dStem];
+    sumHanja.className = "summary-hanja el-" + meEl;
+    sumHanja.style.background = EL_META[meEl].color;
+
+    document.getElementById("sumKicker").innerHTML =
+      "내 일간은 <span style='text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2.5px;'>" + copy.label.split(" · ")[0] + "</span> 꼭 기억하세요!";
+    document.getElementById("sumName").textContent = copy.label;
+    document.getElementById("sumDesc").textContent = copy.desc;
+
+    var djBox = document.getElementById("deukjiDetail");
+    if (dj.kind === "none") {
+      djBox.style.display = "none";
+    } else {
+      djBox.style.display = "block";
+      djBox.className = "deukji-note " + dj.kind;
+      djBox.innerHTML = "<strong>" + dj.title + "</strong>" + dj.detail;
+    }
+
+    var convNote = document.getElementById("convertedNote");
+    if (res.convertedText) {
+      convNote.textContent = res.convertedText;
+      convNote.classList.add("show");
+    } else {
+      convNote.classList.remove("show");
+    }
+
+    // Pillars grid (traditional right-to-left: 시 · 일 · 월 · 년)
+    var cols = [];
+    // 시주
+    if (res.hour) {
+      cols.push(
+        '<div class="pillar-col">'
+        + '<div class="pillar-name">시주</div>'
+        + makeCell("el-" + STEMS_EL[res.hour.stem], STEMS_HJ[res.hour.stem], STEMS_KR[res.hour.stem], STEMS_EL_KR[res.hour.stem])
+        + makeCell("el-" + BRANCH_EL[res.hour.branch], BRANCH_HJ[res.hour.branch], BRANCH_KR[res.hour.branch], BRANCH_EL_KR[res.hour.branch])
+        + '</div>'
+      );
+    } else {
+      cols.push(
+        '<div class="pillar-col">'
+        + '<div class="pillar-name">시주</div>'
+        + makeCell("is-unknown", "?", "모름", "생략")
+        + makeCell("is-unknown", "?", "모름", "생략")
+        + '</div>'
+      );
+    }
+
+    // 일주 (BOLD FRAME!)
+    cols.push(
+      '<div class="pillar-col is-day">'
+      + '<div class="pillar-name">일주</div>'
+      + makeCell("el-" + STEMS_EL[dStem], STEMS_HJ[dStem], STEMS_KR[dStem], STEMS_EL_KR[dStem], "mark-ilgan", "나 · 일간", "day-badge")
+      + makeCell("el-" + BRANCH_EL[dBranch], BRANCH_HJ[dBranch], BRANCH_KR[dBranch], BRANCH_EL_KR[dBranch], "mark-ilji", "내 자리 · 일지", "")
+      + '</div>'
+    );
+
+    // 월주
+    cols.push(
+      '<div class="pillar-col">'
+      + '<div class="pillar-name">월주</div>'
+      + makeCell("el-" + STEMS_EL[res.month.stem], STEMS_HJ[res.month.stem], STEMS_KR[res.month.stem], STEMS_EL_KR[res.month.stem])
+      + makeCell("el-" + BRANCH_EL[res.month.branch], BRANCH_HJ[res.month.branch], BRANCH_KR[res.month.branch], BRANCH_EL_KR[res.month.branch])
+      + '</div>'
+    );
+
+    // 년주
+    cols.push(
+      '<div class="pillar-col">'
+      + '<div class="pillar-name">년주</div>'
+      + makeCell("el-" + STEMS_EL[res.year.stem], STEMS_HJ[res.year.stem], STEMS_KR[res.year.stem], STEMS_EL_KR[res.year.stem])
+      + makeCell("el-" + BRANCH_EL[res.year.branch], BRANCH_HJ[res.year.branch], BRANCH_KR[res.year.branch], BRANCH_EL_KR[res.year.branch])
+      + '</div>'
+    );
+
+    document.getElementById("pillarsGrid").innerHTML = cols.join("");
+
+    // Deukji explanation handled above
+
+    // Yajasi note
+    var yjBox = document.getElementById("yajasiNote");
+    if (res.isYajasi) {
+      yjBox.textContent = "밤 11시대(보정 기준) 출생이에요. 야자시·조자시 기준에 따라 일주가 다음 날로 바뀌기도 하니, 정밀한 풀이는 전문 만세력 앱에서도 한 번 비교해 보세요.";
+      yjBox.classList.add("show");
+    } else {
+      yjBox.classList.remove("show");
+    }
+
+    var resultArea = document.getElementById("resultArea");
+    resultArea.classList.add("show");
+    setTimeout(function() {
+      resultArea.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  }
+
+  // Events
+  var btnSolar = document.getElementById("btnSolar");
+  var btnLunar = document.getElementById("btnLunar");
+  var lunarBox = document.getElementById("lunarBox");
+  var dateLabelText = document.getElementById("dateLabelText");
+  var chkLeap = document.getElementById("chkLeap");
+  var isLunar = false;
+
+  function setCalendarMode(lunar) {
+    isLunar = lunar;
+    btnSolar.setAttribute("aria-pressed", !lunar ? "true" : "false");
+    btnLunar.setAttribute("aria-pressed", lunar ? "true" : "false");
+    lunarBox.classList.toggle("show", lunar);
+    dateLabelText.textContent = lunar ? "음력" : "양력";
+    if (!lunar) chkLeap.checked = false;
+  }
+
+  btnSolar.addEventListener("click", function() { setCalendarMode(false); });
+  btnLunar.addEventListener("click", function() { setCalendarMode(true); });
+
+  var btnUnknown = document.getElementById("btnUnknown");
+  var timeRow = document.getElementById("timeRow");
+  var errBox = document.getElementById("errBox");
+  var unknownTime = false;
+
+  btnUnknown.addEventListener("click", function() {
+    unknownTime = !unknownTime;
+    btnUnknown.setAttribute("aria-pressed", unknownTime ? "true" : "false");
+    btnUnknown.textContent = unknownTime ? "시간 모름 ✓" : "시간 모름";
+    timeRow.classList.toggle("is-disabled", unknownTime);
+  });
+
+  function showErr(msg) {
+    errBox.textContent = msg;
+    errBox.classList.add("show");
+  }
+
+  document.getElementById("btnCalc").addEventListener("click", function() {
+    errBox.classList.remove("show");
+    var y = parseInt(document.getElementById("inYear").value, 10);
+    var m = parseInt(document.getElementById("inMonth").value, 10);
+    var d = parseInt(document.getElementById("inDay").value, 10);
+    var convertedText = "";
+
+    if (isLunar) {
+      var leap = chkLeap.checked;
+      var conv = lunarToSolar(y, m, d, leap);
+      if (conv.error) {
+        showErr(conv.error);
+        return;
+      }
+      convertedText = "음력 " + y + "." + m + "." + d + (leap ? "(윤달)" : "") + " → 양력 " + conv.y + "." + conv.m + "." + conv.d + " 기준";
+      y = conv.y; m = conv.m; d = conv.d;
+    } else if (!isValidDate(y, m, d)) {
+      showErr("올바른 양력 생년월일을 입력해 주세요. (1900~2099년)");
+      return;
+    }
+
+    var hh = 12, mm = 0;
+    var hasTime = !unknownTime;
+    var rawH = document.getElementById("inHour").value.trim();
+    var rawM = document.getElementById("inMin").value.trim();
+
+    if (hasTime) {
+      if (rawH === "") {
+        // 시간 미입력 시 자동으로 '시간 모름' 처리해 진입 장벽 제거
+        hasTime = false;
+      } else {
+        hh = parseInt(rawH, 10);
+        mm = rawM === "" ? 0 : parseInt(rawM, 10);
+        if (!Number.isInteger(hh) || hh < 0 || hh > 23 || !Number.isInteger(mm) || mm < 0 || mm > 59) {
+          showErr("태어난 시간은 시 0~23, 분 0~59 사이로 입력해 주세요.");
+          return;
+        }
+      }
+    }
+
+    var useCorr = document.getElementById("chkKoreaTime").checked;
+    var res = calcSaju(y, m, d, hh, mm, hasTime, useCorr);
+    res.convertedText = convertedText;
+    render(res);
+  });
+
+  document.getElementById("btnReset").addEventListener("click", function() {
+    document.getElementById("inYear").value = "";
+    document.getElementById("inMonth").value = "";
+    document.getElementById("inDay").value = "";
+    document.getElementById("inHour").value = "";
+    document.getElementById("inMin").value = "";
+    errBox.classList.remove("show");
+    document.getElementById("resultArea").classList.remove("show");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
